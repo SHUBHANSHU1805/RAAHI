@@ -9,6 +9,7 @@ from app.models.entities import GPSLog, RoadIncident, User, Vehicle
 from app.schemas.schemas import (
     GPSLogOut,
     GPSPingCreate,
+    IncidentOut,
     LiveVehicleLocation,
     NearbyIncidentOut,
 )
@@ -105,7 +106,7 @@ def get_nearby_incidents(
     for inc in candidates:
         dist = haversine_km(lat, lng, inc.latitude, inc.longitude)
         if dist <= radius_km:
-            data = NearbyIncidentOut.model_validate(inc).model_dump()
+            data = IncidentOut.model_validate(inc).model_dump()
             data["distance_km"] = round(dist, 3)
             nearby.append(NearbyIncidentOut(**data))
     nearby.sort(key=lambda item: item.distance_km)

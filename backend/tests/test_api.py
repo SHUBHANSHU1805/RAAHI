@@ -32,6 +32,7 @@ def client():
         yield c
 
     Base.metadata.drop_all(bind=engine)
+    engine.dispose()
     test_db = Path("test_raahi.db")
     if test_db.exists():
         test_db.unlink()
