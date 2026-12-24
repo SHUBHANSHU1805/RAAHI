@@ -35,11 +35,26 @@ export function CorridorMap({
       zoomControl: true,
     });
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: 'abcd',
-      maxZoom: 18,
-    }).addTo(map);
+    const mapboxToken = import.meta.env.VITE_MAPBOX_TOKEN as string | undefined;
+    const isPublicMapboxToken = Boolean(mapboxToken && mapboxToken.startsWith('pk.'));
+
+    if (isPublicMapboxToken) {
+      L.tileLayer(
+        `https://api.mapbox.com/styles/v1/mapbox/dark-v11/tiles/{z}/{x}/{y}?access_token=${mapboxToken}`,
+        {
+          attribution: '&copy; Mapbox &copy; OpenStreetMap',
+          tileSize: 512,
+          zoomOffset: -1,
+          maxZoom: 18,
+        }
+      ).addTo(map);
+    } else {
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 18,
+      }).addTo(map);
+    }
 
     layerGroupRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
