@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/usetrackingsocket.ts","./src/components/corridormap.tsx","./src/components/loginview.tsx","./src/components/statusbadge.tsx"],"version":"5.9.3"}
